@@ -1,0 +1,38 @@
+# Environment and secrets
+.env
+.env.local
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage/
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Node
+node_modules/
+.next/
+npm-debug.log*
+.vite/
+
+# Runtime state
+var/
+*.db
+*.sqlite
+*.sqlite3
+*.wav
+
+# Editor and OS
+.DS_Store
+.idea/
+.vscode/

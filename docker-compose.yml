@@ -1,0 +1,29 @@
+services:
+  modem-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: acoustic-airgap-modem:0.4.1
+    environment:
+      MODEM_HOST: 0.0.0.0
+      MODEM_PORT: "8088"
+      MODEM_PARITY: "32"
+      MODEM_REPEAT: "1"
+      MODEM_SYNC_THRESHOLD: "0.55"
+      MODEM_MAX_UPLOAD_BYTES: "1048576"
+      MODEM_LOG_LEVEL: INFO
+    ports:
+      - "8088:8088"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import urllib.request;
+          urllib.request.urlopen('http://127.0.0.1:8088/healthz', timeout=3)
+      interval: 15s
+      timeout: 4s
+      retries: 4
+      start_period: 5s
+    restart: unless-stopped
